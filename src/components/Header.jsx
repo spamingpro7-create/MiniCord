@@ -10,43 +10,31 @@ const Header = () => {
 
     const signIn = (e) => {
         e.preventDefault();
-        auth.signInWithPopup(provider)
-            .then(() => history.push("/channels"))
-            .catch((err) => {
-                alert(err.message);
-            });
+        // For now, we bypass actual login so you can see your app
+        history.push("/channels");
     };
+
     return (
-        <header className='flex items-  center justify-between py-4 px-6 bg-discord_blue'>
+        <header className='flex items-center justify-between py-4 px-6 bg-discord_blue'>
             <a href='/'>
-                <img src={logo} alt='logo' className='w-32 h-12 object-contain' />
+                <h1 className='text-white font-bold text-2xl tracking-tight'>
+                    Mini<span className='text-[#5865F2]'>Cord</span>
+                </h1>
             </a>
-            <div className='hidden mt-4 lg:flex space-x-6 text-white '>
-                <a href='#' className='link'>
-                    Download
-                </a>
-                <a href='#' className='link'>
-                    Why Discord?
-                </a>
-                <a href='#' className='link'>
-                    Nitro
-                </a>
-                <a href='#' className='link'>
-                    Safety
-                </a>
-                <a href='#' className='link'>
-                    Support
-                </a>
+
+            <div className='hidden mt-4 lg:flex space-x-6 text-white'>
+                <a href='#' className='link'>Download</a>
+                <a href='#' className='link'>Nitro</a>
+                <a href='#' className='link'>Safety</a>
+                <a href='#' className='link'>Support</a>
             </div>
+
             <div className='flex space-x-4'>
                 <button
-                    className='bg-white p-2  rounded-full text-xs
-                md:text-sm px-5 focus:outline-none hover:shadow-2xl
-                hover:text-discord_blurple
-                transition duration-200 ease-in-out whitespace-nowrap font-medium'
-                    onClick={!user ? signIn : () => history.push("/channels")}
+                    className='bg-white p-2 rounded-full text-xs md:text-sm px-5 focus:outline-none hover:shadow-2xl hover:text-discord_blurple transition duration-200 ease-in-out whitespace-nowrap font-medium'
+                    onClick={signIn}
                 >
-                    {!user ? "LogIn" : "Open Discord"}
+                    {!user ? "Login" : "Open MiniCord"}
                 </button>
                 <MenuIcon className='h-9 text-white cursor-pointer lg:hidden' />
             </div>
